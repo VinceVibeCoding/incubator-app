@@ -83,7 +83,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           VERSION="$(python -c "import re,pathlib; print(re.search(r'__version__\s*=\s*\"([^\"]+)\"', pathlib.Path('src/incubator/__init__.py').read_text()).group(1))")"
-          python -m pip wheel src --no-deps -w assets
+          python -m pip install build
+          python -m build --wheel --outdir assets ./src
           cd assets
           for f in *; do
             case "$f" in *.sha256) continue ;; esac
